@@ -115,6 +115,9 @@ int solve_eigenvalues(int n, double *A, double eps, double *values){
         double lo = left, hi = right;
         while (hi - lo > eps){
             double mid = lo + (hi - lo) / 2.0;
+
+            if (mid == lo || mid == hi) break;
+
             if (count_below(n, d, e, mid) <= k) lo = mid;
             else hi = mid;
         }

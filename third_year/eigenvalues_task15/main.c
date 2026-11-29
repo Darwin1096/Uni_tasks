@@ -62,6 +62,30 @@ int main(int argc, char **argv){
     }
     printf("Eigenvalues:\n");
     print_matrix(1, n, m, values);
+
+    //проверка для k = 2 с точными собственными значениями 
+    if (k == 2){
+    double pi = acos(-1.0);
+    double max_error = 0.0;
+
+    printf("Exact eigenvalues and absolute errors:\n");
+
+        for (int j = 1; j <= n; ++j){
+            double angle = pi * j / (2.0 * (n + 1));
+            double exact_value = 4.0 * sin(angle) * sin(angle);
+            double error = fabs(values[j - 1] - exact_value);
+
+            if (error > max_error) max_error = error;
+
+            if (j <= m){
+                printf("lambda_%d: numerical = %.10e, exact = %.10e, error = %.3e\n",
+                    j, values[j - 1], exact_value, error);
+            }
+        }
+
+        printf("Maximum absolute error = %.3e\n", max_error);
+    }
+
     double r1, r2;
     residual_norms(n, A, values, &r1, &r2);
     printf("Residual norms:\n");
